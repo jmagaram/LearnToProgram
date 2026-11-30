@@ -130,6 +130,8 @@
 </div>
 </div>
 
+<SendToTeacher Build="BuildSummary" Disabled="@(!ready || busy)" />
+
 <footer>
     Your code is compiled by Roslyn, the same C# compiler that .NET uses, running in your browser with
     WebAssembly. Nothing is sent to a server. Your code is saved in this browser.
@@ -306,6 +308,36 @@
     {
         var json = JsonSerializer.Serialize(cards.ToDictionary(c => c.Key, c => c.Value.Code));
         _ = JS.InvokeVoidAsync("practiceStorage.save", StorageKey, json).AsTask();
+    }
+
+    // The text a student sends to the teacher: every problem's result and code. Runs all the code first,
+    // so the results are up to date.
+    async Task<string> BuildSummary(string student)
+    {
+        await RunAll();
+        StateHasChanged(); // the summary is shown by another component, so this page must redraw itself
+        var text = new System.Text.StringBuilder();
+        text.AppendLine(Heading);
+        text.AppendLine("Student: " + student);
+        text.AppendLine("Date: " + SendToTeacher.Now());
+        text.AppendLine($"Solved: {Solved} of {Problems.Length}");
+        foreach (var p in Problems)
+        {
+            var card = cards[p.Id];
+            var status = card.Result switch
+            {
+                { Outcome: Outcome.Pass } => "solved",
+                { Outcome: Outcome.Fail } r => $"{r.Correct} of {r.Rows.Count} tests correct",
+                { Outcome: Outcome.CompileError } => "won't compile",
+                _ => "not done",
+            };
+            text.AppendLine();
+            text.AppendLine($"{p.Id}. {p.Name}: {status}{(p.IsExample ? " (example)" : "")}");
+            if (p.IsExample || HarnessRunner.IsNotDone(p, card.Code)) continue;
+            foreach (var line in card.Code.Replace("\r\n", "\n").TrimEnd().Split('\n'))
+                text.AppendLine("    " + line);
+        }
+        return text.ToString();
     }
 
     async Task ScrollTo(WriteProblem p) => await JS.InvokeVoidAsync("practiceScrollTo", Anchor(p));

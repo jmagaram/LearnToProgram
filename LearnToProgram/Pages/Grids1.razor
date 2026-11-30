@@ -1,0 +1,15 @@
+@page "/2d-arrays-1"
+@page "/2d-arrays-1/{Number:int}"
+@using LearnToProgram.Practice.Grids
+
+<ReadPage Levels="GridsReading.Levels" Questions="GridsReading.All" Number="Number"
+          Title="2D Arrays 1" Href="2d-arrays-1" StorageKey="grids-reading-v1"
+          TypedLabel="grid is" TypedPlaceholder="1 2 3">
+    <Api>
+        <GridsHelp Open="true" />
+    </Api>
+</ReadPage>
+
+@code {
+    [Parameter] public int? Number { get; set; }
+}

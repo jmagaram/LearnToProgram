@@ -1,0 +1,73 @@
+@* "Send your work to your teacher": the student types their name and copies a text summary of the page
+   (built by the page through Build), then pastes it into a message to the teacher. Used for homework. *@
+@inject IJSRuntime JS
+
+<section class="send-teacher" aria-label="Send your work to your teacher">
+    <h2>Done? Send your work to your teacher</h2>
+    <p class="he" lang="he" dir="rtl">סיימתם? כתבו את השם שלכם, לחצו על הכפתור, והדביקו את הטקסט בהודעה למורה.</p>
+    <div class="send-row">
+        <label for="student-name">Your name</label>
+        <input id="student-name" type="text" autocomplete="name" value="@name" @oninput="OnName" />
+        <button type="button" class="primary" disabled="@(Disabled || working)" @onclick="Copy">Copy my results</button>
+    </div>
+    @if (message is not null)
+    {
+        <p class="send-msg @(copied ? "ok" : "")" aria-live="polite">@message</p>
+    }
+    @if (text is not null)
+    {
+        <textarea id="send-text" class="send-text" readonly rows="8" aria-label="Your results as text">@text</textarea>
+    }
+</section>
+
+@code {
+    // Makes the summary from the student's name. A page may run the student's code first.
+    [Parameter, EditorRequired] public Func<string, Task<string>> Build { get; set; } = default!;
+
+    [Parameter] public bool Disabled { get; set; }
+
+    const string NameKey = "learntoprogram-student-name";
+
+    string name = "";
+    string? text;
+    string? message;
+    bool copied;
+    bool working;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { name = await JS.InvokeAsync<string?>("practiceStorage.load", NameKey) ?? ""; }
+        catch (Exception) { /* storage unavailable */ }
+    }
+
+    void OnName(ChangeEventArgs e)
+    {
+        name = e.Value?.ToString() ?? "";
+        _ = JS.InvokeVoidAsync("practiceStorage.save", NameKey, name).AsTask();
+    }
+
+    async Task Copy()
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            copied = false;
+            message = "Type your name first, so your teacher knows whose work it is.";
+            return;
+        }
+        working = true;
+        message = "Checking your answers…";
+        StateHasChanged();
+        await Task.Delay(1);
+        text = await Build(name.Trim());
+        working = false;
+        copied = await JS.InvokeAsync<bool>("practiceCopy", text);
+        message = copied
+            ? "Copied! Now paste it (Ctrl+V) into a message or email to your teacher."
+            : "Your browser didn't let the page copy. Select all the text below (Ctrl+A), copy it (Ctrl+C), and paste it into a message to your teacher.";
+        StateHasChanged();
+        if (!copied) await JS.InvokeVoidAsync("practiceSelect", "send-text");
+    }
+
+    // The date and time to put at the top of a summary.
+    public static string Now() => DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+}

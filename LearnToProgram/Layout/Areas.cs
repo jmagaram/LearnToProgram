@@ -22,11 +22,20 @@ public static class Areas
                 new(2, "conditions-2", "Write the code", "כתיבת קוד"),
             }),
         new("Arrays", "מערכים",
-            "Indexes, Length, loops over arrays, and 2D grids.",
+            "Indexes, Length and loops over arrays.",
             new Exercise[]
             {
                 new(1, "arrays-1", "Read the code", "קריאת קוד"),
                 new(2, "arrays-2", "Write the code", "כתיבת קוד"),
+            }),
+        new("2D Arrays", "מערך דו־ממדי",
+            "Grids with rows and columns: grid[row, col], GetLength, sums and diagonals. Do Arrays first.",
+            new Exercise[]
+            {
+                new(1, "2d-arrays-1", "Read the code", "קריאת קוד"),
+                new(2, "2d-arrays-2", "The whole grid", "כל הטבלה"),
+                new(3, "2d-arrays-3", "Rows, columns, diagonals", "שורות, עמודות, אלכסונים"),
+                new(4, "2d-arrays-4", "Tic-tac-toe", "איקס־עיגול"),
             }),
         new("Linked List", "רשימה מקושרת",
             "Walk, build and change chains of IntNode.",

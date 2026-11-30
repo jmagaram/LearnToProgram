@@ -45,3 +45,13 @@ document.addEventListener("keydown", e => {
         box.dispatchEvent(new Event("input", { bubbles: true }));
     }
 });
+
+// "Copy my results": true if the text is now on the clipboard.
+window.practiceCopy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { return false; }
+};
+
+window.practiceSelect = id => {
+    const el = document.getElementById(id);
+    if (el) { el.focus(); el.select(); }
+};

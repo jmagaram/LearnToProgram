@@ -36,37 +36,26 @@ public static class ArraysProblems
         new("6", "Challenge: a has 3 numbers. Sort a itself from small to large, by swapping its numbers. " +
                  "Use only if and else.",
             "void", "Sort3InPlace", "int[] a", Todo, 8),
-        new("7", "grid is 3 by 3. Return the number in the middle.",
-            "int", "GetCenter", "int[,] grid", Todo0, 3),
-        new("8", "A tic-tac-toe board is 3 by 3. Each square holds \"X\", \"O\" or \"\" (empty, shown as . in the tests). " +
-                 "true if player (\"X\" or \"O\") has all three squares of the top row.",
-            "bool", "TopRowWins", "string[,] board, string player", TodoFalse, 6),
-        new("9", "true if player has all three squares of either diagonal: " +
-                 "top-left to bottom-right, or top-right to bottom-left.",
-            "bool", "DiagonalWins", "string[,] board, string player", TodoFalse, 7),
 
         // ---------- With loops ----------
-        new("10", "The sum of all the numbers in a. This one is already done, as an example.",
+        new("7", "The sum of all the numbers in a. This one is already done, as an example.",
             "int", "Sum", "int[] a", SumExample, 5, IsExample: true),
-        new("11", "How many numbers in a are bigger than limit?",
+        new("8", "How many numbers in a are bigger than limit?",
             "int", "CountAbove", "int[] a, int limit", Todo0, 6),
-        new("12", "The largest number in a. The array is never empty.",
+        new("9", "The largest number in a. The array is never empty.",
             "int", "Max", "int[] a", Todo0, 6),
-        new("13", "true if every number is bigger than the one before it. " +
+        new("10", "true if every number is bigger than the one before it. " +
                   "An empty array and an array with one number count as increasing.",
             "bool", "IsIncreasing", "int[] a", TodoFalse, 8),
-        new("14", "result has the same length as a. Fill result with a's numbers in reverse order. Don't change a.",
+        new("11", "result has the same length as a. Fill result with a's numbers in reverse order. Don't change a.",
             "void", "ReverseInto", "int[] a, int[] result", Todo, 5),
-        new("15", "Challenge: reverse a itself, by swapping its numbers. Don't create a new array.",
+        new("12", "Challenge: reverse a itself, by swapping its numbers. Don't create a new array.",
             "void", "ReverseInPlace", "int[] a", Todo, 5),
-        new("16", "true if words reads the same from both ends, like {\"up\", \"down\", \"up\"}.",
+        new("13", "true if words reads the same from both ends, like {\"up\", \"down\", \"up\"}.",
             "bool", "IsPalindrome", "string[] words", TodoFalse, 7),
-        new("17", "true if every number, from the third one on, is the sum of the two before it, " +
+        new("14", "true if every number, from the third one on, is the sum of the two before it, " +
                   "like {1, 1, 2, 3, 5, 8}. An array with fewer than 3 numbers counts as true.",
             "bool", "IsFibonacciLike", "int[] a", TodoFalse, 8),
-        new("18", "true if player has a whole row, a whole column or a whole diagonal of the tic-tac-toe board. " +
-                  "You can use loops, or call your other methods.",
-            "bool", "Wins", "string[,] board, string player", TodoFalse, 10),
     };
 
     public static readonly WriteCourse Course = new("Arrays", All, ArraysSource.Header, ArraysSource.Harness, HintFor, TipsFor);
@@ -81,15 +70,15 @@ public static class ArraysProblems
         "CS1061" or "CS0117" when message.Contains("'Count'") || message.Contains("'Size'") =>
             "The number of items in an array is a.Length",
         "CS0022" =>
-            "A 2D array needs two indexes: grid[row, col]. A normal array needs one: a[i].",
+            "A normal array needs one index: a[i]. Two indexes, like grid[row, col], are for 2D arrays.",
         "CS0029" or "CS0266" when message.Contains("'int[]' to 'int'") =>
             "This is the whole array. Use a[i] to get one number from it.",
         "CS0019" when message.Contains("'int[]'") =>
             "One side is the whole array. Use a[i] to get one number from it.",
         "CS1012" or "CS0019" when message.Contains("character literal") || message.Contains("'char'") =>
-            "Strings use double quotes, like \"X\". Single quotes ('X') are for a single char.",
+            "Strings use double quotes, like \"red\". Single quotes ('r') are for a single char.",
         "CS0029" when message.Contains("'char' to 'string'") =>
-            "Strings use double quotes, like \"X\". Single quotes ('X') are for a single char.",
+            "Strings use double quotes, like \"red\". Single quotes ('r') are for a single char.",
         "CS0103" => "C# cares about upper and lower case, and only knows names that exist in this method " +
                     "(like its parameters) or that you created with a variable.",
         _ => null,

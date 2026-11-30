@@ -293,3 +293,14 @@
 .ccp .life-rules summary { cursor: pointer; font-weight: 600; }
 .ccp .life-rules p { margin: 6px 0; color: var(--muted); font-size: 0.9rem; }
 .ccp .life-rules button { margin: 0 6px 6px 0; }
+
+/* "Send your work to your teacher" at the end of a page */
+.ccp .send-teacher { margin: 24px 0 8px; padding: 14px 16px; border: 1px solid var(--accent); border-radius: 8px; background: var(--surface); }
+.ccp .send-teacher h2 { font-size: 1.05rem; margin: 0 0 2px; }
+.ccp .send-teacher .he { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
+.ccp .send-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ccp .send-row label { font-weight: 600; }
+.ccp .send-row input { font: inherit; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; min-width: 0; flex: 0 1 220px; }
+.ccp .send-msg { margin: 10px 0 0; color: var(--warn); }
+.ccp .send-msg.ok { color: var(--pass); font-weight: 600; }
+.ccp .send-text { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.8rem; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--code-bg); color: var(--text); }
