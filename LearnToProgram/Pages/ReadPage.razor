@@ -96,6 +96,7 @@
     @Api
     </section>
 </div>
+<SendToTeacher Build="BuildSummary" />
 </div>
 
 @code {
@@ -223,6 +224,26 @@
         typed.Clear();
         checkedTyped.Clear();
         Save();
+    }
+
+    // The text a student sends to the teacher: which questions are right, wrong or not answered yet.
+    Task<string> BuildSummary(string student)
+    {
+        string List(string status)
+        {
+            var numbers = Questions.Where(q => StatusOf(q) == status).Select(q => q.Number).ToList();
+            return numbers.Count == 0 ? "-" : string.Join(", ", numbers);
+        }
+        var text = new System.Text.StringBuilder();
+        text.AppendLine(Title + ": Read the code");
+        text.AppendLine("Student: " + student);
+        text.AppendLine("Date: " + SendToTeacher.Now());
+        text.AppendLine($"Correct: {CorrectCount} of {Total}");
+        text.AppendLine();
+        text.AppendLine("Correct: " + List("pass"));
+        text.AppendLine("Wrong: " + List("fail"));
+        text.AppendLine("Not answered: " + List("idle"));
+        return Task.FromResult(text.ToString());
     }
 
     void Save()

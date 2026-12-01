@@ -4,7 +4,7 @@ namespace LearnToProgram.Practice.Arrays;
 // prints or what the array looks like afterwards. No code is written. See Practice/Reading.cs.
 //
 // In Run, p(...) stands for Console.WriteLine(...). Show(a) prints an array like {4, 8, 15} or
-// {"red", "blue"}, and Rows(grid) prints a 2D array one row per line, like "1 2 3".
+// {"red", "blue"}.
 // Steps are written as i = i + 1, not i++ or i += 1, since students may not know the short forms.
 
 public static class ArraysReading
@@ -34,11 +34,6 @@ public static class ArraysReading
             "Here each number is an <b>index</b>: it tells you where to go next. " +
             "Write down where you are after each step.",
             "כל מספר במערך אומר לאיזה מקום ללכת. רשמו איפה אתם אחרי כל צעד."),
-        new(6, "2D arrays (grids)",
-            "<code>grid[row, col]</code>: the row first, then the column, both starting at 0. " +
-            "<code>grid.GetLength(0)</code> is the number of rows, <code>grid.GetLength(1)</code> the number of columns, " +
-            "and <code>grid.Length</code> the number of cells in the whole grid.",
-            "קודם השורה ואחר כך העמודה. GetLength(0) הוא מספר השורות, ו־GetLength(1) מספר העמודות."),
     };
 
     static string[] L(params string[] lines) => lines;
@@ -50,15 +45,7 @@ public static class ArraysReading
     static string[] A(params int[] values) => L(Show(values));
     static string[] W(params string[] words) => L(Show(words));
 
-    public static string[] Rows(int[,] grid) =>
-        Enumerable.Range(0, grid.GetLength(0))
-            .Select(r => string.Join(" ", Enumerable.Range(0, grid.GetLength(1)).Select(c => grid[r, c])))
-            .ToArray();
 
-    static readonly int[,] Grid123 = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } };
-    static readonly int[,] Grid147 = { { 1, 4, 7 }, { 2, 5, 8 }, { 3, 6, 9 } };
-    static readonly int[,] Grid987 = { { 9, 8, 7 }, { 6, 5, 4 }, { 3, 2, 1 } };
-    static readonly int[,] Grid111 = { { 1, 2, 3 }, { 2, 5, 6 }, { 3, 6, 9 } };
 
     // Runs the code and collects what it prints. An index outside the array counts as a crash.
     static Func<string[]> Prints(Action<Action<object>> body) => () =>
@@ -74,9 +61,7 @@ public static class ArraysReading
     const string WhatArray = "What does a look like after this code?";
     const string WhatArrayHe = "איך ייראה המערך a אחרי הקוד?";
     const string TypeHint = "Type the array, like {1, 2, 3}.";
-    const string WhatGrid = "What does grid look like after this code?";
-    const string WhatGridHe = "איך ייראה grid אחרי הקוד?";
-
+    
     static readonly string[][] None = Array.Empty<string[]>();
 
     public static readonly ReadQuestion[] All =
@@ -588,123 +573,6 @@ public static class ArraysReading
                     i = next[i];
                     p(i);
                 }
-            })),
-
-        // ---------- Level 6: 2D arrays ----------
-        new(27, 6, ReadKind.TypeNumber, WhatPrints, WhatPrintsHe,
-            """
-            int[,] grid = {
-                {1, 2, 3},
-                {4, 5, 6},
-                {7, 8, 9}
-            };
-            Console.WriteLine(grid[1, 2]);
-            """,
-            None,
-            Prints(p => p(Grid123[1, 2]))),
-
-        new(28, 6, ReadKind.Choose, WhatPrints, WhatPrintsHe,
-            """
-            int[,] grid = new int[2, 4];
-            Console.WriteLine(grid.GetLength(0));
-            Console.WriteLine(grid.GetLength(1));
-            Console.WriteLine(grid.Length);
-            """,
-            new[] { L(2, 4, 8), L(4, 2, 8), L(2, 4, 2), L(2, 4, 6) },
-            Prints(p =>
-            {
-                int[,] grid = new int[2, 4];
-                p(grid.GetLength(0));
-                p(grid.GetLength(1));
-                p(grid.Length);
-            })),
-
-        new(29, 6, ReadKind.TypeNumber, WhatPrints, WhatPrintsHe,
-            """
-            int[,] grid = {
-                {1, 2, 3},
-                {4, 5, 6},
-                {7, 8, 9}
-            };
-            int sum = 0;
-            for (int i = 0; i < 3; i = i + 1)
-            {
-                sum = sum + grid[i, 2 - i];
-            }
-            Console.WriteLine(sum);
-            """,
-            None,
-            Prints(p =>
-            {
-                int sum = 0;
-                for (int i = 0; i < 3; i = i + 1) sum = sum + Grid123[i, 2 - i];
-                p(sum);
-            })),
-
-        new(30, 6, ReadKind.Choose, "This code swaps grid[row, col] with grid[col, row]. " + WhatGrid, WhatGridHe,
-            """
-            int[,] grid = {
-                {1, 2, 3},
-                {4, 5, 6},
-                {7, 8, 9}
-            };
-            for (int row = 0; row < 3; row = row + 1)
-            {
-                for (int col = 0; col < 3; col = col + 1)
-                {
-                    int temp = grid[row, col];
-                    grid[row, col] = grid[col, row];
-                    grid[col, row] = temp;
-                }
-            }
-            """,
-            new[] { Rows(Grid123), Rows(Grid147), Rows(Grid987), Rows(Grid111) },
-            Prints(p =>
-            {
-                var grid = (int[,])Grid123.Clone();
-                for (int row = 0; row < 3; row = row + 1)
-                {
-                    for (int col = 0; col < 3; col = col + 1)
-                    {
-                        int temp = grid[row, col];
-                        grid[row, col] = grid[col, row];
-                        grid[col, row] = temp;
-                    }
-                }
-                foreach (var line in Rows(grid)) p(line);
-            })),
-
-        new(31, 6, ReadKind.Choose, "Now col starts at row + 1. " + WhatGrid, WhatGridHe,
-            """
-            int[,] grid = {
-                {1, 2, 3},
-                {4, 5, 6},
-                {7, 8, 9}
-            };
-            for (int row = 0; row < 3; row = row + 1)
-            {
-                for (int col = row + 1; col < 3; col = col + 1)
-                {
-                    int temp = grid[row, col];
-                    grid[row, col] = grid[col, row];
-                    grid[col, row] = temp;
-                }
-            }
-            """,
-            new[] { Rows(Grid123), Rows(Grid147), Rows(Grid987), Rows(Grid111) },
-            Prints(p =>
-            {
-                var grid = (int[,])Grid123.Clone();
-                for (int row = 0; row < 3; row = row + 1)
-                {
-                    for (int col = row + 1; col < 3; col = col + 1)
-                    {
-                        int temp = grid[row, col];
-                        grid[row, col] = grid[col, row];
-                        grid[col, row] = temp;
-                    }
-                }
-                foreach (var line in Rows(grid)) p(line);
             })),
     };
 

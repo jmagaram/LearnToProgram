@@ -1,0 +1,20 @@
+@* A short reminder of what you can do with a 2D array, shown on the 2D Arrays pages. *@
+<details class="api" open="@Open">
+    <summary>What you can do with a 2D array</summary>
+    <table>
+        <tbody>
+            <tr><td><code>int[,] g = new int[3, 4];</code></td><td>a grid of zeros with 3 rows and 4 columns</td></tr>
+            <tr><td><code>int[,] g = { {1, 2, 3}, {4, 5, 6} };</code></td><td>a grid with 2 rows and 3 columns</td></tr>
+            <tr><td><code>g[row, col]</code></td><td>one cell: the row first, then the column, both from 0</td></tr>
+            <tr><td><code>g[1, 2] = 7;</code></td><td>change the cell in row 1, column 2</td></tr>
+            <tr><td><code>g.GetLength(0)</code></td><td>the number of rows</td></tr>
+            <tr><td><code>g.GetLength(1)</code></td><td>the number of columns</td></tr>
+            <tr><td><code>g.Length</code></td><td>the number of cells in the whole grid</td></tr>
+            <tr><td><code>g[g.GetLength(0) - 1, 0]</code></td><td>the first cell of the last row</td></tr>
+        </tbody>
+    </table>
+</details>
+
+@code {
+    [Parameter] public bool Open { get; set; }
+}
